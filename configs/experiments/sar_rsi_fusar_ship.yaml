@@ -1,0 +1,21 @@
+includes:
+- ../base/research.yaml
+- ../baselines/fusar_ship_vit_full_manual.yaml
+schema_version: 1
+task:
+  plugin: image_classification
+dataset:
+  name: fusar-ship
+  root: D:/project_in_hit/project_from_myself/dataset
+  sampling_protocol: percent
+  seed: 2
+  sampling_seed: 2
+model:
+  name: vit_base_patch16
+  input_size: 224
+assets:
+  pretrained:
+    id: refined_checkpoint_80
+    path: D:/project_in_hit/project_from_myself/tuning/refined_checkpoint-80.pth
+artifacts:
+  root: auto_research/sar_rsi_fusar_ship

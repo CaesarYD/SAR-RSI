@@ -1,0 +1,75 @@
+includes:
+- ../base/research.yaml
+- ../baselines/ssdd_vitdet_manual.yaml
+schema_version: 1
+task:
+  plugin: object_detection
+  detection_head:
+    id: vitdet_fasterrcnn
+    parameters:
+      head_box_score_thresh: 0.05
+      head_detections_per_img: 100
+      rpn_nms_thresh: 0.7
+      box_nms_thresh: 0.5
+    search_space:
+      head_box_score_thresh:
+        type: float
+        low: 0.01
+        high: 0.25
+      rpn_nms_thresh:
+        type: float
+        low: 0.4
+        high: 0.8
+dataset:
+  name: SSDD
+  root: /home/xyd/project/dataset/SSDD
+  ann_train: ${dataset.root}/annotations/train.json
+  ann_val: ${dataset.root}/annotations/test.json
+  img_dir: ${dataset.root}/images
+  num_classes: 2
+  category_ids:
+  - 0
+  seed: 2
+  sampling_seed: 2
+model:
+  name: vit_b_det
+  patch_size: 16
+  window_size: 14
+  drop_path: 0.1
+assets:
+  pretrained:
+    id: refined_mae_vit_b_checkpoint_80
+    path: /home/xyd/project/refined_checkpoint-80.pth
+training:
+  batch_size: 4
+  epochs: 116
+  lr: 0.0006
+  weight_decay: 0.1
+  warmup_epochs: 1
+  warmup_type: linear
+  layer_decay: 0.7
+  optimizer: adamw
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  clip_grad: 1.0
+  amp: true
+  eval_every: 4
+  min_size: 1024
+  max_size: 1024
+  optimization_strategy: standard_optimizer_multistep
+  multistep_milestones:
+  - 87
+  - 106
+  multistep_gamma: 0.1
+research:
+  challenger_trials: 6
+  collaboration_trials: 0
+  collaboration_epochs: 12
+  collaboration_mode: always
+  max_collaboration_rounds: 20
+  collaboration_weight: 0.15
+evaluation:
+  primary_metric: bbox_mAP
+  direction: maximize
+artifacts:
+  root: auto_research/sar_rsi_ssdd

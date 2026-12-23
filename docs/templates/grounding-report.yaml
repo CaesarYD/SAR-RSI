@@ -1,0 +1,12 @@
+schema_version: 1
+report_id: TTR-000
+dataset_profile:
+  findings: Replace with evidence from the grounding request.
+model_profile:
+  findings: Replace with architecture, checkpoint, and trainable-scope analysis.
+domain_gap: Replace with source-to-target domain analysis.
+data_regime: Replace with full/subset/few-shot and leakage analysis.
+task_difficulty: Replace with imbalance, ambiguity, scale, and transfer risks.
+compute_constraints:
+  findings: Replace with GPU, timeout, parallelism, and budget implications.
+conclusion: State whether EXP-000 is technically grounded and list key constraints.

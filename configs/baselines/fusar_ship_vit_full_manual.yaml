@@ -1,0 +1,27 @@
+schema_version: 1
+baseline:
+  id: sar_rsi_fusar_ship_vit_full_manual
+  mode: train_from_pretrained
+  model: vit_base_patch16
+  finetune_method: full
+  finetune_candidates:
+  - D:/project_in_hit/project_from_myself/tuning/refined_checkpoint-80.pth
+  - /home/xyd/project/refined_checkpoint-80.pth
+  input_size: 224
+  batch_size: 100
+  epochs: 100
+  lr: 7.81e-05
+  weight_decay: 0.0005
+  adam_beta1: 0.9
+  adam_beta2: 0.95
+  warmup_epochs: 2
+  layer_decay: 0.75
+  drop_path: 0.1
+  smoothing: 0.05
+  mixup: 0.0
+  cutmix: 0.0
+  augmentation_strategy: standard_sar
+  optimization_strategy: standard_optimizer_cosine
+  loss_regularization_strategy: standard_classification
+  optimizer: adamw
+  amp: false

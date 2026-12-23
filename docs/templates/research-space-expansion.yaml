@@ -1,0 +1,35 @@
+schema_version: 1
+expansion_id: EXPANSION-001
+saturation_diagnosis: The current bounded family space has reached the configured
+  plateau.
+space_boundary: Existing reports have exhausted the registered mechanism families.
+evidence:
+- TTR-010 records five rounds below the meaningful-gain threshold.
+exhausted_families: []
+expansion_rationale: A new hypothesis class targets a residual error not controlled
+  by prior families.
+proposed_families:
+- strategy_family: precision_aware_assignment
+  hypothesis_class: localization_precision
+  causal_variable: assignment quality weighting at high IoU
+  rationale: Fine-IoU residuals remain while coarse localization is saturated.
+  expected_signature: AP80-AP95 improves without degrading AP50.
+  falsifier: The paired treatment does not improve preregistered fine-IoU readouts.
+  task_spaces:
+  - detection_head
+experiment_requirements:
+  controlled_contrast:
+    enabled: true
+    control: Read live optimizer and assignment constants without changing them.
+    treatment: Apply only the approved assignment-quality modification.
+    single_difference: Assignment-quality weighting.
+  live_parameter_sources:
+  - optimizer.param_groups
+  preregistered_readouts:
+  - name: fine_iou
+    definition: Report AP at IoU thresholds 0.80, 0.85, 0.90, and 0.95 before promotion.
+    thresholds:
+    - 0.8
+    - 0.85
+    - 0.9
+    - 0.95

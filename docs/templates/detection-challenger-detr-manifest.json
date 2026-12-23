@@ -1,0 +1,30 @@
+{
+  "plugins": [], "task": {"plugin": "object_detection"},
+  "research": {
+    "hypothesis_id": "vitdet_detr_outer_v1", "family": "detection_head",
+    "strategy_family": "vitdet_detr_architecture", "strategy_mode": "new",
+    "causal_variable": "DETR set prediction on the fixed ViTDet backbone",
+    "expected_signature": "Higher validation bbox_mAP through global query-to-object assignment.",
+    "falsifier": "DETR fails to improve validation bbox_mAP.",
+    "diversity_hypothesis": "Set prediction produces errors complementary to anchor and RoI detectors.",
+    "collaboration_recommendation": "skip"
+  },
+  "peft": {"component_name": "full", "fixed_parameters": [], "tunable_parameters": [], "hypothesis": "Keep fine-tuning fixed.", "rationale": "Isolate the detector family.", "expected_strengths": ["fair backbone comparison"], "risks": ["transformer memory cost"]},
+  "augmentation": {"component_name": "ssdd_det_lsj", "fixed_parameters": [], "tunable_parameters": [], "hypothesis": "Keep LSJ fixed.", "rationale": "Avoid data confounding.", "expected_strengths": ["matched protocol"], "risks": ["no augmentation search"]},
+  "optimization": {"component_name": "standard_optimizer_multistep", "fixed_parameters": [{"name": "optimizer", "value": "adamw"}], "tunable_parameters": [], "hypothesis": "Keep optimization fixed.", "rationale": "Architecture is the outer variable.", "expected_strengths": ["clean attribution"], "risks": ["schedule may need a later continuation"]},
+  "loss_regularization": {"component_name": "standard_detection", "fixed_parameters": [], "tunable_parameters": [], "hypothesis": "Use native Hungarian set losses.", "rationale": "DETR has no RPN/ROI loss terms.", "expected_strengths": ["one-to-one matching"], "risks": ["slow convergence"]},
+  "detection_head": {
+    "component_name": "vitdet_detr",
+    "fixed_parameters": [
+      {"name": "detr_detections_per_img", "value": 100}, {"name": "detr_feature_size", "value": 32},
+      {"name": "detr_encoder_layers", "value": 3}, {"name": "detr_decoder_layers", "value": 3}
+    ],
+    "tunable_parameters": [
+      {"name": "detr_num_queries", "distribution": {"type": "int", "low": 50, "high": 200, "step": 25}},
+      {"name": "detr_score_thresh", "distribution": {"type": "float", "low": 0.01, "high": 0.30}}
+    ],
+    "hypothesis": "Global set prediction improves crowded-scene assignment.",
+    "rationale": "Search query capacity and score threshold while keeping transformer capacity fixed.",
+    "expected_strengths": ["duplicate-free set prediction"], "risks": ["requires longer convergence"]
+  }
+}

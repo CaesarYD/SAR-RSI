@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "task": {"plugin": "regression"},
+  "plugins": [],
+  "components": {
+    "model": {"component_name": "mlp", "fixed_parameters": {"width": 16}, "tunable_parameters": {}},
+    "optimization": {"component_name": "adam", "fixed_parameters": {}, "tunable_parameters": {
+      "lr": {"type": "float", "low": 0.01, "high": 0.05, "log": true}
+    }}
+  },
+  "research": {
+    "hypothesis_id": "nonlinear_representation_v1",
+    "strategy_family": "nonlinear_mlp",
+    "strategy_mode": "new",
+    "causal_variable": "Replace the linear function with a nonlinear hidden representation",
+    "expected_signature": "Lower RMSE on the fixed nonlinear validation data",
+    "falsifier": "Validation RMSE does not improve over the linear baseline",
+    "diversity_hypothesis": "Nonlinear residuals differ from the linear teacher",
+    "collaboration_recommendation": "defer"
+  }
+}

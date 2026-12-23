@@ -1,0 +1,10 @@
+schema_version: 1
+experiment_id: EXP-001
+hypothesis_outcome: State whether the causal hypothesis was supported or falsified.
+evidence:
+- Cite a metric, trial, checkpoint, error, or collaboration-decision artifact.
+champion_assessment: Explain why the Champion changed or remained unchanged.
+residual_gaps:
+- State a concrete unresolved weakness or uncertainty.
+next_strategy_guidance: Recommend one bounded next direction without changing frozen
+  policy.

@@ -1,0 +1,42 @@
+schema_version: 1
+name: regression-cpu-reference
+objective: Validate nonlinear regression and output distillation on a synthetic task
+experiment_profile: ../experiments/regression_cpu.yaml
+baseline_file: ../baselines/regression_linear.yaml
+dataset:
+  id: TOY_REGRESSION
+  registry: ../datasets/regression_demo.yaml
+  validation:
+    source: validation
+  test:
+    final_only: true
+metric:
+  name: rmse
+  direction: minimize
+  scale: raw
+  unit: arbitrary
+stopping:
+  min_completed_challenger_rounds: 1
+  max_completed_challenger_rounds: 3
+  target_gain_over_baseline: 0.01
+  meaningful_gain: 0.001
+  plateau_patience: 2
+  max_failures: 2
+collaboration:
+  mode: always
+  adapter: regression_output_mse
+  on_incompatible: error
+  search_trials: 2
+  training_epochs: 8
+  max_collaboration_rounds: 2
+  weight_choices:
+  - 0.0
+  - 0.15
+compute:
+  total_gpus: 0
+  gpus_per_trial: 0
+  max_parallel_trials: 1
+  max_gpu_hours: 1
+  job_timeout_minutes: 5
+artifacts:
+  root: ../../auto_research/regression_cpu_example

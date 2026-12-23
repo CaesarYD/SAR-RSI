@@ -1,0 +1,31 @@
+schema_version: 1
+research:
+  target_mechanism_hypotheses: 12
+  meaningful_gain_pp: 0.2
+  family_window_rounds: 5
+  family_max_in_window: 3
+  family_cooldown_rounds: 3
+  evidence_saturation:
+    min_hypotheses: 8
+    plateau_rounds: 5
+  challenger_trials: 0
+  collaboration_trials: 6
+  collaboration_epochs: 30
+  admission:
+    enabled: true
+    max_accuracy_gap: 3.0
+    min_oracle_gain: 0.2
+    min_bidirectional_count: 1
+    min_kl_divergence: 0.05
+    min_js_divergence: 0.002
+    min_feature_distance: 0.01
+    representation_quantile: 0.5
+    min_representation_history: 4
+runtime:
+  amp: false
+  num_workers: 0
+training:
+  batch_size: 25
+  epochs: 30
+  lr: 0.001
+  blr: 0.001

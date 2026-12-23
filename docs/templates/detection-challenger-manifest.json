@@ -1,0 +1,71 @@
+{
+  "plugins": [],
+  "task": {
+    "plugin": "object_detection"
+  },
+  "research": {
+    "hypothesis_id": "vitdet_head_nms_v1",
+    "family": "detection_head",
+    "strategy_family": "vitdet_fasterrcnn_head",
+    "strategy_mode": "new",
+    "causal_variable": "proposal and box suppression thresholds",
+    "expected_signature": "Higher validation mAP without a material mAP50/mAP75 regression.",
+    "falsifier": "The independent head search completes without improving validation mAP.",
+    "diversity_hypothesis": "Changed proposal selection yields complementary localization errors.",
+    "collaboration_recommendation": "skip"
+  },
+  "peft": {
+    "component_name": "full",
+    "fixed_parameters": [],
+    "tunable_parameters": [],
+    "hypothesis": "Keep trainable scope fixed.",
+    "rationale": "Isolate the detector-head mechanism.",
+    "expected_strengths": ["clean causal attribution"],
+    "risks": ["full fine-tuning remains expensive"]
+  },
+  "augmentation": {
+    "component_name": "ssdd_det",
+    "fixed_parameters": [],
+    "tunable_parameters": [],
+    "hypothesis": "Keep the baseline transform fixed.",
+    "rationale": "Avoid augmentation confounding.",
+    "expected_strengths": ["comparable validation evidence"],
+    "risks": ["does not test geometric invariance"]
+  },
+  "optimization": {
+    "component_name": "standard_optimizer_multistep",
+    "fixed_parameters": [{"name": "optimizer", "value": "adamw"}],
+    "tunable_parameters": [],
+    "hypothesis": "Keep optimization fixed.",
+    "rationale": "Isolate the detector-head mechanism.",
+    "expected_strengths": ["stable attribution"],
+    "risks": ["schedule may be suboptimal"]
+  },
+  "loss_regularization": {
+    "component_name": "standard_detection",
+    "fixed_parameters": [],
+    "tunable_parameters": [],
+    "hypothesis": "Keep detection loss composition fixed.",
+    "rationale": "The detector owns its internal loss dictionary.",
+    "expected_strengths": ["no loss confound"],
+    "risks": ["loss weighting is not explored"]
+  },
+  "detection_head": {
+    "component_name": "vitdet_fasterrcnn",
+    "fixed_parameters": [
+      {"name": "head_detections_per_img", "value": 100},
+      {"name": "rpn_nms_thresh", "value": 0.7},
+      {"name": "box_nms_thresh", "value": 0.5}
+    ],
+    "tunable_parameters": [
+      {
+        "name": "head_box_score_thresh",
+        "distribution": {"type": "float", "low": 0.01, "high": 0.25}
+      }
+    ],
+    "hypothesis": "A bounded score threshold improves proposal filtering.",
+    "rationale": "Optuna owns the only numeric change in this experiment.",
+    "expected_strengths": ["directly tests a consumed detector parameter"],
+    "risks": ["the optimum may be a boundary value"]
+  }
+}

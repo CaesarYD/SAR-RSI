@@ -1,0 +1,9 @@
+schema_version: 1
+baseline:
+  id: sar_rsi_regression_linear
+  mode: train_from_scratch
+  model: linear
+  finetune_method: full
+  epochs: 5
+  batch_size: 9
+  lr: 0.03

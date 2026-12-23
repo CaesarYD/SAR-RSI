@@ -1,0 +1,48 @@
+schema_version: 1
+name: ssdd-vitdet-autoresearch
+objective: Improve SSDD validation mAP from the manual ViTDet baseline
+experiment_profile: ../experiments/sar_rsi_ssdd.yaml
+baseline_file: ../baselines/ssdd_vitdet_manual.yaml
+dataset:
+  id: SSDD
+  registry: ../datasets/catalog.yaml
+  train_fraction: 1.0
+  validation:
+    source: test
+  test:
+    final_only: false
+metric:
+  name: bbox_mAP
+  direction: maximize
+  scale: fraction
+stopping:
+  min_completed_challenger_rounds: 8
+  max_completed_challenger_rounds: 20
+  target_gain_over_baseline: 0.02
+  meaningful_gain: 0.002
+  plateau_patience: 5
+  max_failures: 3
+research_space:
+  saturation_action: expand
+  max_expansion_cycles: 3
+  max_families_per_expansion: 2
+  require_controlled_contrast: true
+  require_live_parameter_sources: true
+  required_readouts:
+  - fine_iou
+collaboration:
+  mode: always
+  adapter: detection_fpn_feature_mse
+  on_incompatible: error
+  search_trials: 0
+  training_epochs: 12
+  max_collaboration_rounds: 20
+  weight: 0.15
+compute:
+  total_gpus: 2
+  gpus_per_trial: 2
+  max_parallel_trials: 1
+  max_gpu_hours: 400
+  job_timeout_minutes: 1440
+artifacts:
+  root: ../../auto_research/ssdd_vitdet_example

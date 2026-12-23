@@ -1,0 +1,23 @@
+schema_version: 1
+task:
+  plugin: regression
+dataset:
+  name: TOY_REGRESSION
+  root: tests/fixtures/regression
+  train_file: train.json
+  validation_file: validation.json
+training:
+  epochs: 60
+  batch_size: 9
+research:
+  challenger_trials: 3
+runtime:
+  device: cpu
+  seed: 7
+evaluation:
+  primary_metric: rmse
+  direction: minimize
+  scale: raw
+  unit: arbitrary
+artifacts:
+  root: auto_research/regression_cpu

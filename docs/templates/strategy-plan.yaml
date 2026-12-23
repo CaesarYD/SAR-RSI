@@ -1,0 +1,15 @@
+schema_version: 1
+experiment_id: EXP-001
+hypothesis_id: optimizer_blr_scale_v1
+strategy_family: optimizer_cosine
+strategy_mode: new
+causal_mechanism: base learning-rate scale
+evidence:
+- TTR-001 reports that the baseline converged before the final scheduled epochs.
+expected_signature: Higher validation metric with stable train-validation gap.
+falsifier: The independent Optuna study completes without improving the validation
+  metric.
+collaboration:
+  diversity_hypothesis: The optimizer may reach a different representation basin without
+    sacrificing validation quality.
+  recommendation: defer

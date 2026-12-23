@@ -1,0 +1,16 @@
+includes:
+- ../experiments/sar_rsi_ssdd.yaml
+- ../baselines/ssdd_vitdet_p10_manual.yaml
+schema_version: 1
+dataset:
+  ann_train: ${dataset.root}/annotations/train_10.json
+training:
+  batch_size: 6
+  min_size: 1024
+  max_size: 1024
+  lr: 0.0006
+  warmup_epochs: 15
+  layer_decay: 0.7
+  augmentation_strategy: ssdd_det_lsj
+artifacts:
+  root: auto_research/sar_rsi_ssdd_p10

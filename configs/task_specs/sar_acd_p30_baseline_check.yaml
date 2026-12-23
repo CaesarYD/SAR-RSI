@@ -1,0 +1,62 @@
+schema_version: 1
+name: sar-rsi-sar-acd-baseline
+objective: Measure the fixed SAR-ACD 30% baseline
+experiment_profile: ../experiments/sar_rsi_sar_acd_p30.yaml
+baseline_file: ../baselines/sar_acd_vit_full_p30_manual.yaml
+dataset:
+  id: SAR-ACD
+  registry: ../datasets/catalog.yaml
+  train_fraction: 0.3
+  seed: 2
+  sampling_seed: 2
+  sampling_protocol: percent
+  validation:
+    source: train_holdout
+  test:
+    final_only: true
+metric:
+  name: top1_accuracy
+  direction: maximize
+  scale: percentage
+stopping:
+  min_completed_challenger_rounds: 8
+  max_completed_challenger_rounds: 20
+  target_gain_over_baseline: 2.0
+  meaningful_gain: 0.2
+  plateau_patience: 5
+  max_failures: 3
+collaboration:
+  mode: never
+  adapter: classification_soft_kl
+  on_incompatible: error
+  search_trials: 0
+  training_epochs: 0
+  max_collaboration_rounds: 0
+  weight: 0.0
+  temperature: 3.0
+  alpha_choices:
+  - 0.05
+  - 0.1
+  - 0.15
+  - 0.25
+  - 0.4
+  temperature_choices:
+  - 1.0
+  - 2.0
+  - 3.0
+  - 4.0
+  - 6.0
+ablation:
+  explicit_stream: true
+  implicit_stream: false
+compute:
+  total_gpus: 1
+  gpus_per_trial: 1
+  max_parallel_trials: 1
+  max_gpu_hours: 200
+  job_timeout_minutes: 720
+artifacts:
+  root: ../../auto_research/sar_acd_p30_baseline_check
+research_space:
+  saturation_action: stop
+  max_expansion_cycles: 0

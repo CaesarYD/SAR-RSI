@@ -1,0 +1,32 @@
+schema_version: 1
+baseline:
+  id: sar_rsi_ssdd_vitdet_p10_manual
+  mode: train_from_pretrained
+  model: vit_b_det
+  finetune_method: full
+  finetune_candidates:
+  - D:/project_in_hit/project_from_myself/tuning/refined_checkpoint-80.pth
+  - /home/xyd/project/refined_checkpoint-80.pth
+  epochs: 116
+  batch_size: 6
+  lr: 0.0006
+  weight_decay: 0.1
+  warmup_epochs: 50
+  warmup_type: linear
+  layer_decay: 0.7
+  drop_path: 0.1
+  optimizer: adamw
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  clip_grad: 1.0
+  eval_every: 4
+  min_size: 1024
+  max_size: 1024
+  augmentation_strategy: ssdd_det_lsj
+  optimization_strategy: standard_optimizer_multistep
+  multistep_milestones:
+  - 87
+  - 106
+  multistep_gamma: 0.1
+  loss_regularization_strategy: standard_detection
+  amp: true

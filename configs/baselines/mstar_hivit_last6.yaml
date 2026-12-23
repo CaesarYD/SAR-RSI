@@ -1,0 +1,31 @@
+schema_version: 1
+baseline:
+  id: sar_rsi_mstar_hivit_last6
+  mode: train_from_pretrained
+  model: hivit_base
+  finetune_method: hivit_last_n
+  finetune_candidates:
+  - D:/project_in_hit/project_from_myself/tuning/checkpoint-200.pth
+  - /home/xyd/project/checkpoint-200.pth
+  hivit_tail_blocks: 6
+  batch_size: 25
+  epochs: 20
+  lr: 0.001
+  min_lr: 0.0
+  layer_decay: 1.0
+  drop_path: 0.0
+  smoothing: 0.0
+  mixup: 0.0
+  cutmix: 0.0
+  hivit_map_pretrain_norm: false
+  weight_decay: 0.0001
+  adam_beta1: 0.9
+  adam_beta2: 0.95
+  warmup_epochs: 1
+  warmup_type: constant
+  warmup_lr: 1.0e-05
+  augmentation_strategy: sar_rsi_mstar
+  optimization_strategy: standard_optimizer_cosine
+  loss_regularization_strategy: standard_classification
+  sar_normalize: false
+  amp: false

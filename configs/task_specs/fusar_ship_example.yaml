@@ -1,0 +1,38 @@
+schema_version: 1
+name: fusar-ship-autoresearch
+objective: Improve FUSAR-Ship holdout top-1 accuracy from the manual ViT-B full-finetune
+  baseline
+experiment_profile: ../experiments/sar_rsi_fusar_ship.yaml
+baseline_file: ../baselines/fusar_ship_vit_full_manual.yaml
+dataset:
+  id: fusar-ship
+  registry: ../datasets/catalog.yaml
+  train_fraction: 0.3
+  validation:
+    source: train_holdout
+  test:
+    final_only: true
+metric:
+  name: top1_accuracy
+  direction: maximize
+  scale: percentage
+stopping:
+  min_completed_challenger_rounds: 8
+  max_completed_challenger_rounds: 20
+  target_gain_over_baseline: 2.0
+  meaningful_gain: 0.2
+  plateau_patience: 5
+  max_failures: 3
+collaboration:
+  mode: auto
+  search_trials: 6
+  training_epochs: 30
+  max_collaboration_rounds: 1
+compute:
+  total_gpus: 1
+  gpus_per_trial: 1
+  max_parallel_trials: 1
+  max_gpu_hours: 200
+  job_timeout_minutes: 720
+artifacts:
+  root: ../../auto_research/fusar_ship_example

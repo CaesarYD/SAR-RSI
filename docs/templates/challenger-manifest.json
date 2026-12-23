@@ -1,0 +1,86 @@
+{
+  "plugins": [],
+  "research": {
+    "hypothesis_id": "optimizer_blr_scale_v1",
+    "family": "optimizer",
+    "strategy_family": "optimizer_cosine",
+    "strategy_mode": "new",
+    "causal_variable": "base learning-rate scale",
+    "expected_signature": "Higher validation metric with stable train-validation gap.",
+    "falsifier": "The independent Optuna study completes without improving the validation metric.",
+    "diversity_hypothesis": "The optimizer may reach a different representation basin without sacrificing validation quality.",
+    "collaboration_recommendation": "defer"
+  },
+  "peft": {
+    "component_name": "full",
+    "fixed_parameters": [],
+    "tunable_parameters": [],
+    "hypothesis": "Keep trainable scope fixed to isolate the optimizer mechanism.",
+    "rationale": "This round changes one causal family.",
+    "expected_strengths": [
+      "clean optimizer attribution"
+    ],
+    "risks": [
+      "higher compute than parameter-efficient tuning"
+    ]
+  },
+  "augmentation": {
+    "component_name": "standard_sar",
+    "fixed_parameters": [],
+    "tunable_parameters": [],
+    "hypothesis": "Keep input statistics fixed.",
+    "rationale": "Avoid augmentation confounding.",
+    "expected_strengths": [
+      "comparable validation evidence"
+    ],
+    "risks": [
+      "does not test invariance"
+    ]
+  },
+  "optimization": {
+    "component_name": "standard_optimizer_cosine",
+    "fixed_parameters": [
+      {
+        "name": "optimizer",
+        "value": "adamw"
+      }
+    ],
+    "tunable_parameters": [
+      {
+        "name": "blr",
+        "distribution": {
+          "type": "float",
+          "low": 0.0001,
+          "high": 0.01,
+          "log": true
+        }
+      }
+    ],
+    "hypothesis": "A better base learning-rate scale improves adaptation.",
+    "rationale": "Optuna should own numeric learning-rate exploration.",
+    "expected_strengths": [
+      "efficient search inside one mechanism"
+    ],
+    "risks": [
+      "optimum may lie at a range boundary"
+    ]
+  },
+  "loss_regularization": {
+    "component_name": "standard_classification",
+    "fixed_parameters": [
+      {
+        "name": "smoothing",
+        "value": 0.1
+      }
+    ],
+    "tunable_parameters": [],
+    "hypothesis": "Keep supervision fixed while testing optimization.",
+    "rationale": "Avoid changing two mechanisms in one round.",
+    "expected_strengths": [
+      "interpretable attribution"
+    ],
+    "risks": [
+      "fixed smoothing may be suboptimal"
+    ]
+  }
+}

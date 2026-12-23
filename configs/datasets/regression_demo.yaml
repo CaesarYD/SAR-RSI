@@ -1,0 +1,6 @@
+datasets:
+  TOY_REGRESSION:
+    task: regression
+    format: json_arrays
+    locations:
+    - tests/fixtures/regression

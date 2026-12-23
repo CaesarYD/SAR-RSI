@@ -1,0 +1,64 @@
+schema_version: 1
+name: revision-mstar_2shot-e1_i1
+objective: Improve mstar_2shot using the frozen common manual baseline
+experiment_profile: ../experiments/sar_rsi_hivit_soc.yaml
+baseline_file: ../baselines/mstar_hivit_last6.yaml
+dataset:
+  id: MSTAR_SOC
+  registry: ../datasets/catalog.yaml
+  train_fraction: 1.0
+  validation:
+    source: train_holdout
+    fraction: 0.2
+  test:
+    final_only: true
+  num_shots: 2
+  sampling_seed: 5
+  sampling_protocol: fewshot
+  seed: 5
+metric:
+  name: top1_accuracy
+  direction: maximize
+  scale: percentage
+stopping:
+  min_completed_challenger_rounds: 10
+  max_completed_challenger_rounds: 20
+  target_gain_over_baseline: 7.0
+  meaningful_gain: 0.2
+  plateau_patience: 5
+  max_failures: 3
+collaboration:
+  mode: always
+  on_incompatible: error
+  search_trials: 6
+  training_epochs: 30
+  max_collaboration_rounds: 20
+  weight: 0.15
+  temperature: 3.0
+  alpha_choices:
+  - 0.05
+  - 0.1
+  - 0.15
+  - 0.25
+  - 0.4
+  temperature_choices:
+  - 1.0
+  - 2.0
+  - 3.0
+  - 4.0
+  - 6.0
+  adapter: classification_soft_kl
+compute:
+  total_gpus: 1
+  gpus_per_trial: 1
+  max_parallel_trials: 1
+  max_gpu_hours: 200
+  job_timeout_minutes: 720
+artifacts:
+  root: ../../auto_research/mstar_2shot_e1_i1
+research_space:
+  saturation_action: stop
+  max_expansion_cycles: 0
+ablation:
+  explicit_stream: true
+  implicit_stream: true

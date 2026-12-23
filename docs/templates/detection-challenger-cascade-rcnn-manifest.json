@@ -1,0 +1,31 @@
+{
+  "plugins": [], "task": {"plugin": "object_detection"},
+  "research": {
+    "hypothesis_id": "vitdet_cascade_rcnn_outer_v1", "family": "detection_head",
+    "strategy_family": "vitdet_cascade_rcnn_architecture", "strategy_mode": "new",
+    "causal_variable": "three-stage Cascade R-CNN refinement on the fixed ViTDet backbone",
+    "expected_signature": "Higher validation bbox_mAP from progressively stricter RoI assignment.",
+    "falsifier": "Cascade R-CNN fails to improve validation bbox_mAP.",
+    "diversity_hypothesis": "Multi-stage refinement changes localization errors.",
+    "collaboration_recommendation": "skip"
+  },
+  "peft": {"component_name": "full", "fixed_parameters": [], "tunable_parameters": [], "hypothesis": "Keep fine-tuning fixed.", "rationale": "Isolate the detector family.", "expected_strengths": ["fair backbone comparison"], "risks": ["expensive RoI stages"]},
+  "augmentation": {"component_name": "ssdd_det_lsj", "fixed_parameters": [], "tunable_parameters": [], "hypothesis": "Keep LSJ fixed.", "rationale": "Avoid data confounding.", "expected_strengths": ["matched protocol"], "risks": ["no augmentation search"]},
+  "optimization": {"component_name": "standard_optimizer_multistep", "fixed_parameters": [{"name": "optimizer", "value": "adamw"}], "tunable_parameters": [], "hypothesis": "Keep optimization fixed.", "rationale": "Architecture is the outer variable.", "expected_strengths": ["clean attribution"], "risks": ["schedule may be suboptimal"]},
+  "loss_regularization": {"component_name": "standard_detection", "fixed_parameters": [], "tunable_parameters": [], "hypothesis": "Use native cascade losses.", "rationale": "Per-stage losses are architecture-owned.", "expected_strengths": ["correct loss semantics"], "risks": ["loss weights remain fixed"]},
+  "detection_head": {
+    "component_name": "vitdet_cascade_rcnn",
+    "fixed_parameters": [
+      {"name": "head_detections_per_img", "value": 100}, {"name": "rpn_nms_thresh", "value": 0.7},
+      {"name": "box_nms_thresh", "value": 0.5}, {"name": "cascade_iou_stage1", "value": 0.5}
+    ],
+    "tunable_parameters": [
+      {"name": "head_box_score_thresh", "distribution": {"type": "float", "low": 0.01, "high": 0.25}},
+      {"name": "cascade_iou_stage2", "distribution": {"type": "float", "low": 0.55, "high": 0.75}},
+      {"name": "cascade_iou_stage3", "distribution": {"type": "float", "low": 0.65, "high": 0.85}}
+    ],
+    "hypothesis": "Progressively higher-IoU RoI heads improve precise ship boxes.",
+    "rationale": "Search only cascade-stage assignment and final score threshold.",
+    "expected_strengths": ["multi-stage box refinement"], "risks": ["few high-IoU positives on SSDD"]
+  }
+}

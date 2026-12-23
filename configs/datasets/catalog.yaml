@@ -1,0 +1,35 @@
+schema_version: 1
+datasets:
+  SAR-ACD:
+    task: image_classification
+    format: image_folder
+    locations:
+    - /home/xyd/project/dataset/SAR-ACD
+    - D:/project_in_hit/project_from_myself/dataset/SAR-ACD
+  MSTAR_SOC:
+    task: image_classification
+    format: image_folder
+    aliases:
+    - SOC
+    locations:
+    - D:/project_in_hit/project_from_myself/dataset/SOC
+    - /home/xyd/project/dataset/SOC
+  SSDD:
+    task: object_detection
+    format: coco_detection
+    annotation_dir: annotations
+    train_annotation: annotations/train.json
+    validation_annotation: annotations/test.json
+    image_dir: images
+    locations:
+    - D:/project_in_hit/project_from_myself/dataset/SSDD
+    - /home/xyd/project/dataset/SSDD
+  fusar-ship:
+    task: image_classification
+    format: image_folder
+    aliases:
+    - FUSAR_SHIP
+    - fusar_ship
+    locations:
+    - D:/project_in_hit/project_from_myself/dataset/fusar-ship
+    - /home/xyd/project/dataset/fusar-ship

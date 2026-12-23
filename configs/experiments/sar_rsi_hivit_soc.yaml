@@ -1,0 +1,26 @@
+includes:
+- ../base/research.yaml
+- ../baselines/mstar_hivit_last6.yaml
+schema_version: 1
+task:
+  plugin: image_classification
+dataset:
+  name: MSTAR_SOC
+  root: D:/project_in_hit/project_from_myself/dataset
+  sampling_protocol: fewshot
+  num_shots: 5
+  seed: 5
+  train_val_split: 0.2
+  sampling_seed: 5
+model:
+  name: hivit_base
+  input_size: 224
+training:
+  epochs: 20
+  blr: 0.01024
+assets:
+  pretrained:
+    id: sar_rsi_hivit_checkpoint_800
+    path: D:/project_in_hit/project_from_myself/tuning/checkpoint-200.pth
+artifacts:
+  root: auto_research/sar_rsi_hivit_soc

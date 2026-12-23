@@ -1,0 +1,35 @@
+includes:
+- ../base/research.yaml
+schema_version: 1
+task:
+  plugin: object_detection
+  detection_head:
+    id: fasterrcnn_standard
+    parameters:
+      head_box_score_thresh: 0.05
+      head_detections_per_img: 100
+    search_space:
+      head_box_score_thresh:
+        type: float
+        low: 0.01
+        high: 0.5
+      head_detections_per_img:
+        type: int
+        low: 50
+        high: 300
+        step: 50
+dataset:
+  name: replace_with_detection_dataset
+  root: D:/replace/me/detection_dataset
+  num_classes: 2
+model:
+  name: fasterrcnn_resnet50_fpn
+evaluation:
+  primary_metric: bbox_mAP
+  direction: maximize
+assets:
+  pretrained:
+    id: optional_detector_or_backbone_checkpoint
+    path: D:/replace/me/detector_checkpoint.pth
+artifacts:
+  root: auto_research/object_detection_template

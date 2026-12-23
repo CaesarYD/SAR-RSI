@@ -1,0 +1,54 @@
+includes:
+- ../base/research.yaml
+- ../baselines/sar_acd_vit_full_p30_manual.yaml
+schema_version: 1
+task:
+  plugin: image_classification
+dataset:
+  name: SAR-ACD
+  root: /home/xyd/project/dataset
+  sampling_protocol: percent
+  percent: 0.3
+  seed: 2
+  sampling_seed: 2
+model:
+  name: vit_base_patch16
+  input_size: 224
+assets:
+  pretrained:
+    id: server_refined_checkpoint_80
+    path: /home/xyd/project/refined_checkpoint-80.pth
+research:
+  validation_source: train_holdout
+  collaboration_mode: always
+  collaboration_trials: 6
+  collaboration_epochs: 30
+  collaboration_weight: 0.15
+  collaboration_temperature: 3.0
+  max_collaboration_rounds: 20
+collaboration:
+  mode: always
+  adapter: classification_soft_kl
+  on_incompatible: error
+  search_trials: 6
+  training_epochs: 30
+  max_collaboration_rounds: 20
+  weight: 0.15
+  temperature: 3.0
+  alpha_choices:
+  - 0.05
+  - 0.1
+  - 0.15
+  - 0.25
+  - 0.4
+  temperature_choices:
+  - 1.0
+  - 2.0
+  - 3.0
+  - 4.0
+  - 6.0
+ablation:
+  explicit_stream: true
+  implicit_stream: true
+artifacts:
+  root: auto_research/sar_rsi_sar_acd_p30
